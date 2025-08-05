@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Il mio shop online</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif; /* font base */
+      margin: 0;  /* nessun margine fuori */
+      padding: 0;
+      background-color: #f4f4f4; /* sfondo chiaro */
+      color: #333;
+
+    header {
+      padding: 1rem 0; /* spazio sopra e sotto */
+      background-color: white;
+    }
+
+    header nav {
+      background-color: #003366; /* rettangolo blu scuro */
+      height: 4.5cm; /* altezza 4.5 cm */
+      display: flex; /* link in fila orizzontale */
+      align-items: center; /* verticalmente centrati */
+      padding-left: 3rem; /* sposta link a destra */
+      position: relative;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* ombra leggera */
+    }
+
+    header nav a {
+      color: white; /* testo bianco */
+      margin-right: 2rem; /* spazio tra link */
+      position: relative;
+      bottom: -1cm; /* sporge 1cm sotto il rettangolo */
+      text-decoration: none; /* niente sottolineatura */
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: color 0.3s ease; /* transizione colore */
+    }
+
+    header nav a:hover {
+      color: #ffcc00; /* colore giallo al passaggio mouse */
+    }
+
+    main {
+      padding: 2rem; /* spazio dentro main */
+      background-color: white;
+      min-height: 70vh; /* altezza minima */
+    }
+
+    .sezione {
+      display: none; /* tutte nascoste */
+    }
+
+    .sezione.active {
+      display: block; /* mostra la sezione attiva */
+    }
+
+    /* Home visibile all'avvio */
+    #home {
+      display: block;
+    }
+
+    .product {
+      border: 1px solid #ddd; /* bordo grigio chiaro */
+      border-radius: 8px; /* angoli arrotondati */
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      max-width: 300px;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.1); /* ombra leggera */
+    }
+
+    .product img {
+      max-width: 100%; /* immagine che non esce dal contenitore */
+      border-radius: 5px;
+    }
+
+    .price {
+      color: #003366; /* colore blu scuro prezzo */
+      font-weight: bold;
+      margin-top: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    button {
+      background-color: #003366; /* bottone blu scuro */
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #002244; /* bottone più scuro al passaggio */
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #eee;
+      font-size: 0.9rem;
+      color: #555;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Benvenuto nel mio shop online!</h1>
+    <nav>
+      <!-- Link che chiamano la funzione per mostrare la sezione corretta -->
+      <a href="#" onclick="mostraSezione('home')">Home</a>
+      <a href="#" onclick="mostraSezione('catalogo')">Catalogo</a>
+      <a href="#" onclick="mostraSezione('prodotti')">Prodotti</a>
+      <a href="#" onclick="mostraSezione('contatti')">Contatti</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Sezioni contenuto: visibile solo quella con classe active -->
+    <section id="home" class="sezione active">
+      <h2>Home</h2>
+      <p>Scopri il nostro shop artigianale con prodotti unici!</p>
+    </section>
+
+    <section id="catalogo" class="sezione">
+      <h2>Catalogo</h2>
+      <div class="product">
+        <img src="img/prodotto1.jpg" alt="Prodotto 1" />
+        <h3>Collana in Quarzo Rosa</h3>
+        <p>Un elegante gioiello fatto a mano.</p>
+        <p class="price">€10,00</p>
+        <button>Aggiungi al carrello</button>
+      </div>
+    </section>
+
+    <section id="prodotti" class="sezione">
+      <h2>Prodotti in vendita</h2>
+      <div class="product">
+        <img src="img/prodotto3.jpg" alt="Prodotto 3" />
+        <h3>Anello in Onice Nero</h3>
+        <p>Elegante e sobrio, adatto a ogni occasione.</p>
+        <p class="price">€8,00</p>
+        <button>Aggiungi al carrello</button>
+      </div>
+    </section>
+
+    <section id="contatti" class="sezione">
+      <h2>Contattaci!</h2>
+      <p>Per qualsiasi informazione puoi scrivere a:</p>
+      <p><strong>@gmail.com - 333222227</strong></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Potresti trovare prodotti unici e irripetibili!</p>
+  </footer>
+
+  <script>
+    // Funzione che mostra la sezione scelta e nasconde le altre
+    function mostraSezione(id) {
+      const sezioni = document.querySelectorAll('.sezione');
+      sezioni.forEach(sezione => {
+        if (sezione.id === id) {
+          sezione.classList.add('active'); // mostra questa
+        } else {
+          sezione.classList.remove('active'); // nasconde le altre
+        }
+      });
+    }
+  </script>
+</body>
+</html>

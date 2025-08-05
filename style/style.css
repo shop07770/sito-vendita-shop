@@ -1,0 +1,112 @@
+/* Barra blu scura */
+header nav {
+  background-color: #003366; /* blu scuro acceso */
+  height: 4.5cm;             /* altezza rettangolo */
+  display: flex;             /* per disporre i link orizzontalmente */
+  align-items: center;       /* centra verticalmente i link */
+  padding-left: 3rem;        /* sposta i link verso destra */
+  position: relative;
+  z-index: 1000;
+}
+
+header nav a {
+  color: white;
+  margin-right: 2rem;
+  position: relative;
+  bottom: -1cm;   /* fa sporgere il link di 1 cm sotto il rettangolo */
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+header nav a:hover {
+  color: #99ccff; /* effetto hover azzurro chiaro */
+}
+
+/* Bottone Carrello */
+header nav button {
+  margin-left: 2rem;
+  padding: 5px 12px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  background-color: transparent;
+  border: 2px solid white;
+  color: white;
+  cursor: pointer;
+  position: relative;
+  bottom: -1cm; /* fa sporgere anche il bottone */
+  transition: background-color 0.3s, color 0.3s;
+}
+
+header nav button:hover {
+  background-color: white;
+  color: #003366;
+}
+
+/* Sezione carrello popup */
+#carrello {
+  display: none; /* nascosta di default */
+  position: fixed;
+  top: 6.5cm; /* sotto la barra */
+  right: 2rem;
+  width: 300px;
+  max-height: 400px;
+  background: white;
+  border: 2px solid #003366;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  padding: 1rem;
+  overflow-y: auto;
+  z-index: 2000;
+}
+
+#carrello h3 {
+  margin-top: 0;
+  color: #003366;
+}
+
+#carrello ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+}
+
+#carrello ul li {
+  border-bottom: 1px solid #ccc;
+  padding: 0.3rem 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+#carrello button.close-carrello {
+  background-color: #003366;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  float: right;
+  font-weight: bold;
+}
+
+/* Sezione carrello */
+#carrello {
+  background-color: #f2f2f2;
+  padding: 1rem;
+  margin-top: 2rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  max-width: 300px;
+}
+
+/* Pulsanti */
+button {
+  padding: 0.5rem 1rem;
+  background-color: #003366;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #005599;
+}
